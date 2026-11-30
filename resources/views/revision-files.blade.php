@@ -13,7 +13,7 @@
         </nav>
         <section id="sync-diff" class="review-diff" aria-label="{{ __('File diff') }}">
             @if ($detail['selected'])
-                <div class="toolbar"><h2 class="filename">{{ $detail['selected']->path }}</h2>@isset($fileHistoryTip)<a class="button-link" href="{{ route('repository.history', ['repo' => $relative, 'tip' => $fileHistoryTip, 'path' => $detail['selected']->path]) }}">{{ __('File history') }}</a>@endisset<label class="wrap-control"><input type="checkbox" id="wrap-lines">{{ __('Wrap lines') }}</label></div>
+                <div class="toolbar"><h2 class="filename">{{ $detail['selected']->path }}</h2>@isset($fileHistoryTip)<a class="button-link" href="{{ route('repository.history', ['repo' => $relative, 'tip' => $fileHistoryTip, 'path' => $detail['selected']->path]) }}">{{ __('File history') }}</a>@endisset<label class="wrap-control"><input type="checkbox" role="switch" id="wrap-lines">{{ __('Wrap lines') }}</label></div>
                 @include('patch', ['patch' => $detail['patch'], 'section' => 'Sync'])
             @else
                 <p class="clean-workspace">{{ __('Select a file to see its diff.') }}</p>

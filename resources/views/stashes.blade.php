@@ -38,7 +38,7 @@
                 </ul></nav>
                 <section class="review-diff" id="diff">
                     @if ($detail['selected'])
-                        <div class="toolbar"><h2 class="filename">{{ $detail['selected']->path }}</h2><label class="wrap-control"><input type="checkbox" id="wrap-lines">{{ __('Wrap lines') }}</label></div>
+                        <div class="toolbar"><h2 class="filename">{{ $detail['selected']->path }}</h2><label class="wrap-control"><input type="checkbox" role="switch" id="wrap-lines">{{ __('Wrap lines') }}</label></div>
                         @foreach ($detail['patches'] as $section => $patch)
                             <h3 class="section-title">{{ __($section) }}</h3>
                             @include('patch')

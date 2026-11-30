@@ -91,7 +91,7 @@
                         <input type="hidden" name="repository" value="{{ $repository }}">
                         <input type="hidden" name="snapshot" value="1">
                         <input type="search" name="filter" value="{{ $filter }}" aria-label="{{ __('Filter changed files') }}" placeholder="{{ __('Filter by filename or path…') }}" maxlength="1024" autocomplete="off">
-                        <label class="wrap-control"><input type="checkbox" name="hide" value="1" @checked($hide)>{{ __('Hide viewed') }}</label>
+                        <label class="wrap-control"><input type="checkbox" role="switch" name="hide" value="1" @checked($hide)>{{ __('Hide viewed') }}</label>
                         @if ($filter !== '' || $hide)<span>{{ trans_choice('counts.matches', $total) }}</span>@endif
                         <noscript><button>{{ __('Apply') }}</button></noscript>
                     </form>
@@ -114,7 +114,7 @@
                             @if ($selected)
                                 <div class="toolbar"><div><h2 class="filename">{{ $selected['filename'] }}</h2>
                                     <span class="patch-count"><b>+{{ $selected['additions'] }}</b> −{{ $selected['deletions'] }}</span>
-                                </div><label class="wrap-control"><input type="checkbox" id="wrap-lines">{{ __('Wrap lines') }}</label></div>
+                                </div><label class="wrap-control"><input type="checkbox" role="switch" id="wrap-lines">{{ __('Wrap lines') }}</label></div>
                                 <div class="pull-controls">
                                     <nav aria-label="{{ __('Navigate changed files') }}">
                                         @if ($position > 0 || $page > 1)

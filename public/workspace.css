@@ -73,7 +73,6 @@ summary { cursor: pointer; }
 .files li a:hover { background: var(--surface); }
 .files [aria-current="true"] { border-left-color: var(--accent); background: var(--tag); }
 .file-label { min-width: 0; }
-.workspace-commits .file-label strong { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .filename { font: 600 13px/1.45 var(--mono); overflow-wrap: anywhere; white-space: pre-wrap; }
 .file-dir, .file-origin { display: block; color: var(--muted); font: 11px/1.45 var(--mono); overflow-wrap: anywhere; white-space: pre-wrap; }
 .file-states { color: var(--muted); font-size: 11px; }
@@ -278,3 +277,42 @@ header .app-modes + .settings-link { margin-left: 0; }
 .fetch-row { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-top: 1px solid var(--line); flex-wrap: wrap; }
 .fetch-row .repository-meta { margin: 0; }
 .fetch-row [data-fetch-result] { margin-left: auto; }
+
+.ui-icon { width: 15px; height: 15px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+.workspace-tabs a, .back-link, .commit-id, .period-trigger { display: inline-flex; align-items: center; gap: 6px; }
+.workspace-tabs a { min-height: 26px; }
+.workspace-tabs [aria-current=page] { color: var(--accent); }
+.timeline { margin-block: 18px; }
+.timeline > .panel { margin-top: 12px; }
+.timeline .toolbar { flex-wrap: wrap; gap: 6px; }
+.period-control { display: inline-flex; align-items: stretch; border: 1px solid var(--line); border-radius: 7px; }
+.period-control > * { padding: 4px 8px; border: 0; border-radius: 5px; background: transparent; color: var(--ink); }
+.period-arrow { display: grid; place-items: center; min-width: 28px; }
+.period-control > :hover:not(:disabled) { background: var(--surface); }
+.period-arrow:disabled { opacity: .3; cursor: default; }
+.period-trigger { anchor-name: --history-period; font-variant-numeric: tabular-nums; }
+#period-picker { inset: auto; position-anchor: --history-period; top: anchor(bottom); right: clamp(6px, anchor(right), calc(100vw - min(265px, 94vw) - 6px)); margin: 6px 0 0; padding: 14px; width: min(265px, 94vw); border: 1px solid var(--line); border-radius: 9px; color: var(--ink); background: var(--panel); box-shadow: 0 8px 30px #101a2526; }
+.period-presets, #period-picker form div { display: flex; gap: 8px; }
+.period-presets { margin: 10px 0; }
+.period-presets a { padding: 5px 8px; border-radius: 5px; background: var(--tag); color: var(--accent); font-size: 12px; font-weight: 600; text-decoration: none; }
+.period-presets a:hover { text-decoration: underline; }
+#period-picker form { border-top: 1px solid var(--line); padding-top: 10px; }
+#period-picker label { display: block; margin-bottom: 5px; color: var(--muted); font-size: 12px; }
+#period-picker input { min-width: 0; flex: 1; padding: 5px 8px; border: 1px solid var(--line); border-radius: 5px; background: var(--surface); color: var(--ink); font: inherit; }
+.timeline-summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 14px; }
+.timeline-summary > span, .commit-time, .commit-id { color: var(--muted); font-size: 11px; }
+.timeline-summary h2 span { margin-left: 3px; padding: 1px 6px; border-radius: 8px; background: var(--tag); color: var(--accent); font-size: 12px; }
+.workspace-commits { padding-inline: 0; }
+.timeline-day { padding: 4px 14px; background: var(--surface); border-block: 1px solid var(--line); }
+.timeline-day h3 { color: var(--muted); font-size: 11px; font-weight: 650; }
+.timeline-day h3::first-letter { text-transform: uppercase; }
+.workspace-commits li a { display: grid; grid-template-columns: 4.3ch minmax(0, 1fr) auto; gap: 12px; margin: 1px 4px; padding: 5px 9px; }
+.workspace-commits .file-label strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; }
+.workspace-commits .file-dir { font-family: inherit; }
+.workspace-commits .file-dir b { color: var(--accent); font-weight: 550; }
+.commit-time { font-variant-numeric: tabular-nums; }
+.commit-id { font-family: var(--mono); }
+.wrap-control { gap: 7px; min-height: 26px; }
+.wrap-control input[role=switch] { appearance: none; margin: 0; width: 28px; height: 16px; flex: none; border-radius: 12px; background: radial-gradient(circle at 8px center, white 5px, transparent 6px), var(--muted); cursor: pointer; }
+.wrap-control input[role=switch]:checked { background: radial-gradient(circle at 20px center, white 5px, transparent 6px), #247458; }
+@media (forced-colors: active) { .wrap-control input[role=switch] { appearance: auto; } }

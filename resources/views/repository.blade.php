@@ -41,10 +41,10 @@
         <section class="panel" aria-label="{{ __('Changed files') }}">
             <div class="toolbar">
                 @if ($allChanges)
-                    <nav class="layout-picker" aria-label="{{ __('Workspace view') }}">
-                        <a href="{{ route('workspace', ['snapshot' => 1, 'changed' => $onlyChanged ?: null]) }}">{{ __('Repositories') }}</a>
-                        <a aria-current="page" href="{{ route('changes', ['snapshot' => 1, 'changed' => $onlyChanged ?: null]) }}">{{ __('All changes') }}</a>
-                        <a href="{{ route('workspace.history') }}">{{ __('History') }}</a>
+                    <nav class="layout-picker workspace-tabs" aria-label="{{ __('Workspace view') }}">
+                        <a href="{{ route('workspace', ['snapshot' => 1, 'changed' => $onlyChanged ?: null]) }}">@include('ui-icon', ['icon' => 'folder']){{ __('Repositories') }}</a>
+                        <a aria-current="page" href="{{ route('changes', ['snapshot' => 1, 'changed' => $onlyChanged ?: null]) }}">@include('ui-icon', ['icon' => 'changes']){{ __('All changes') }}</a>
+                        <a href="{{ route('workspace.history') }}">@include('ui-icon', ['icon' => 'history']){{ __('History') }}</a>
                     </nav>
                 @else
                     <h2>{{ __('Changes') }}</h2>
@@ -113,7 +113,7 @@
                             <div class="toolbar">
                                 <div>@if ($allChanges)<span class="diff-repository">{{ $relative === '.' ? $rootName : $relative }}</span>@endif<h2 class="filename">{{ $selected->path }}</h2></div>
                                 <a class="button-link" href="{{ route('repository.history', $query + ['path' => $selected->originalPath ?? $selected->path]) }}">{{ __('File history') }}</a>
-                                <label class="wrap-control"><input type="checkbox" id="wrap-lines">{{ __('Wrap lines') }}</label>
+                                <label class="wrap-control"><input type="checkbox" role="switch" id="wrap-lines">{{ __('Wrap lines') }}</label>
                             </div>
                             <div class="pull-controls" data-local-navigation hidden>
                                 <nav aria-label="{{ __('Navigate changed files') }}">

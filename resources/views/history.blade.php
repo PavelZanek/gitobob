@@ -18,13 +18,13 @@
         @if ($commit && request()->filled('comparison'))
             <a class="button-link" href="{{ route('repository.compare', ['repo' => $relative, 'comparison' => request()->query('comparison'), 'tab' => 'commits', 'file' => request()->query('return_file'), 'page' => request()->integer('return_page', 1)]) }}">{{ __('Back to comparison') }}</a>
         @elseif ($commit && request()->filled('workspace_ending'))
-            <a class="button-link" href="{{ route('workspace.history', ['ending' => request()->query('workspace_ending'), 'page' => request()->integer('workspace_page', 1)]) }}">{{ __('Back to workspace history') }}</a>
+            <a class="button-link back-link" href="{{ route('workspace.history', ['ending' => request()->query('workspace_ending'), 'page' => request()->integer('workspace_page', 1)]) }}">@include('ui-icon', ['icon' => 'left']){{ __('Back to workspace history') }}</a>
         @elseif ($commit)<a class="button-link" href="{{ route('repository.history', $query + ['page' => $page]) }}">{{ $path !== '' ? __('Back to file history') : __('Back to history') }}</a>@endif
     </section>
     @if ($detail !== null)
         <section class="panel sync-detail" aria-label="{{ __('Changed files') }}">
             <div class="toolbar"><div><h2>{{ $summary['subject'] ?: __('(No subject)') }}</h2>
-                <span class="repository-meta">{{ $summary['short'] }} · {{ $summary['author'] }} · {{ $summary['date'] }} · {{ trans_choice('counts.changed_files', count($detail['files'])) }}</span>
+                <span class="repository-meta"><code class="commit-id">@include('ui-icon', ['icon' => 'commit']){{ $summary['short'] }}</code> {{ $summary['author'] }} · {{ $summary['date'] }} · {{ trans_choice('counts.changed_files', count($detail['files'])) }}</span>
             </div></div>
             @include('revision-files', ['detailRoute' => 'repository.history', 'detailQuery' => $query + ['commit' => $commit, 'page' => $page], 'fileHistoryTip' => $commit])
         </section>
