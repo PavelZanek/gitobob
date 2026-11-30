@@ -10,13 +10,15 @@
 <body class="review-page">
 <header><strong>GitoBob</strong><a href="{{ route('repository', ['repo' => $relative]) }}">{{ $name }}</a><a class="settings-link" href="{{ route('settings') }}">{{ __('Settings') }}</a></header>
 <main class="repository-review">
-    @php($query = ['repo' => $relative, 'tip' => $tip, 'path' => $path !== '' ? $path : null] + request()->only('comparison', 'return_file', 'return_page'))
+    @php($query = ['repo' => $relative, 'tip' => $tip, 'path' => $path !== '' ? $path : null] + request()->only('comparison', 'return_file', 'return_page', 'workspace_ending', 'workspace_page'))
     <section class="heading">
         <div><h1>{{ $commit ? __('Commit details') : ($path !== '' ? __('File history') : __('History')) }}</h1>
             <p class="repository-meta">{{ $name }}@if ($path !== '') · {{ $path }}@elseif ($tip) {{ __('· History through') }} {{ substr($tip, 0, 8) }}@endif</p>
         </div>
         @if ($commit && request()->filled('comparison'))
             <a class="button-link" href="{{ route('repository.compare', ['repo' => $relative, 'comparison' => request()->query('comparison'), 'tab' => 'commits', 'file' => request()->query('return_file'), 'page' => request()->integer('return_page', 1)]) }}">{{ __('Back to comparison') }}</a>
+        @elseif ($commit && request()->filled('workspace_ending'))
+            <a class="button-link" href="{{ route('workspace.history', ['ending' => request()->query('workspace_ending'), 'page' => request()->integer('workspace_page', 1)]) }}">{{ __('Back to workspace history') }}</a>
         @elseif ($commit)<a class="button-link" href="{{ route('repository.history', $query + ['page' => $page]) }}">{{ $path !== '' ? __('Back to file history') : __('Back to history') }}</a>@endif
     </section>
     @if ($detail !== null)

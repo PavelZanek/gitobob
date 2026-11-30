@@ -26,6 +26,7 @@
                         <nav class="layout-picker" aria-label="{{ __('Workspace view') }}">
                             <a aria-current="page" href="{{ route('workspace', ['snapshot' => 1, 'changed' => $onlyChanged ?: null]) }}">{{ __('Repositories') }}</a>
                             <a data-all-changes @if ($token) aria-disabled="true" @else data-prefetch href="{{ route('changes', ['snapshot' => 1, 'changed' => $onlyChanged ?: null]) }}" @endif>{{ __('All changes') }}</a>
+                            <a data-workspace-history @if ($token) aria-disabled="true" @else href="{{ route('workspace.history') }}" @endif>{{ __('History') }}</a>
                         </nav>
                         <div class="actions">
                             <a class="button-link" href="{{ route('workspace.fetch') }}">{{ __('Fetch repositories…') }}</a>

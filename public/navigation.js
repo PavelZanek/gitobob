@@ -63,6 +63,7 @@ async function scanWorkspace() {
             if (!next.dataset.scanUrl) {
                 delete results.dataset.scanUrl;
                 results.querySelector('[data-all-changes]').replaceWith(next.querySelector('[data-all-changes]'));
+                results.querySelector('[data-workspace-history]').replaceWith(next.querySelector('[data-workspace-history]'));
             }
         }
     } catch {

@@ -73,6 +73,7 @@ summary { cursor: pointer; }
 .files li a:hover { background: var(--surface); }
 .files [aria-current="true"] { border-left-color: var(--accent); background: var(--tag); }
 .file-label { min-width: 0; }
+.workspace-commits .file-label strong { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .filename { font: 600 13px/1.45 var(--mono); overflow-wrap: anywhere; white-space: pre-wrap; }
 .file-dir, .file-origin { display: block; color: var(--muted); font: 11px/1.45 var(--mono); overflow-wrap: anywhere; white-space: pre-wrap; }
 .file-states { color: var(--muted); font-size: 11px; }

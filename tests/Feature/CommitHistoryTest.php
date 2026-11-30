@@ -76,3 +76,44 @@ it('links directly to the partial commit after HEAD moves', function (): void {
     $this->get('/repository?repo=demo')->assertSee('View commit')->assertSee('commit='.$created)->assertSee('+Unpublished');
     $this->get('/repository/history?repo=demo&commit='.$created)->assertSee('Approve review')->assertSee('+Approved')->assertDontSee('Unpublished');
 });
+
+it('merges clean repositories by commit time and opens their diffs in the selected week', function (): void {
+    $workspace = dirname($this->repo);
+    $commitAt = function (string $repo, string $time, string $subject): void {
+        $env = ['GIT_COMMITTER_DATE' => $time, 'GIT_AUTHOR_DATE' => '2020-01-01T12:00:00Z'];
+        file_put_contents($repo.'/changes.txt', $subject."\n", FILE_APPEND);
+        Process::path($repo)->run(['git', 'add', 'changes.txt'])->throw();
+        Process::path($repo)->env($env)->run(['git', '-c', 'user.email=a@example.org', '-c', 'user.name=Tester', 'commit', '-m', $subject])->throw();
+    };
+    $second = $workspace.'/nested/second';
+    File::ensureDirectoryExists($second);
+    Process::path($second)->run(['git', 'init', '-b', 'dev'])->throw();
+    $commitAt($this->repo, '2025-01-01T23:59:59Z', 'Outside the week');
+    $commitAt($this->repo, '2025-01-02T00:00:00Z', 'First in range');
+    $commitAt($second, '2025-01-06T14:30:00Z', 'Other project');
+    $commitAt($this->repo, '2025-01-08T23:59:59Z', 'Last in range');
+    $url = '/workspace/history?ending=2025-01-08';
+    $response = $this->get($url)->assertOk()->assertSee('nested/second')
+        ->assertSeeInOrder(['Last in range', 'Other project', 'First in range'])->assertDontSee('Outside the week');
+    $entry = $response->viewData('entries')[1];
+    $this->get(route('repository.history', ['repo' => $entry['repo'], 'commit' => $entry['oid'], 'workspace_ending' => '2025-01-08', 'workspace_page' => 1]))
+        ->assertSee('+Other project')->assertSee('Back to workspace history')->assertSee('ending=2025-01-08');
+    $this->get('/workspace/history?ending=2025-01-01')->assertSee('Outside the week')->assertDontSee('First in range');
+    $this->get('/workspace/history?ending=2024-01-01')->assertSee('No commits in this period.');
+    $this->get('/workspace/history?ending=invalid')->assertSessionHasErrors('ending');
+    $this->get('http://external.test/workspace/history')->assertForbidden();
+});
+
+it('keeps older workspace commits on their own page and skips repositories without commits', function (): void {
+    $empty = dirname($this->repo).'/empty';
+    File::ensureDirectoryExists($empty);
+    Process::path($empty)->run(['git', 'init', '-b', 'dev'])->throw();
+    $this->get('/workspace/history')->assertOk()->assertSee('No commits in this period.');
+    for ($i = 0; $i < 31; $i++) {
+        Process::path($this->repo)->env(['GIT_COMMITTER_DATE' => sprintf('2024-09-10T00:%02d:00Z', $i)])
+            ->run(['git', 'commit', '--allow-empty', '-m', sprintf('Example %02d', $i)])->throw();
+    }
+    $week = '/workspace/history?ending=2024-09-10';
+    $this->get($week)->assertSee('Example 30')->assertDontSee('Example 00')->assertSee('Load older commits');
+    $this->get($week.'&page=2')->assertSee('Example 00')->assertDontSee('Example 01')->assertSee('workspace_page=2');
+});

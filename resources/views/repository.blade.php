@@ -44,6 +44,7 @@
                     <nav class="layout-picker" aria-label="{{ __('Workspace view') }}">
                         <a href="{{ route('workspace', ['snapshot' => 1, 'changed' => $onlyChanged ?: null]) }}">{{ __('Repositories') }}</a>
                         <a aria-current="page" href="{{ route('changes', ['snapshot' => 1, 'changed' => $onlyChanged ?: null]) }}">{{ __('All changes') }}</a>
+                        <a href="{{ route('workspace.history') }}">{{ __('History') }}</a>
                     </nav>
                 @else
                     <h2>{{ __('Changes') }}</h2>

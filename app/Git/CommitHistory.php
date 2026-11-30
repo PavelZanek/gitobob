@@ -17,6 +17,21 @@ final class CommitHistory
         return $result->successful() ? trim($result->output()) : null;
     }
 
+    /** @return list<array{oid:string,short:string,author:string,timestamp:int,subject:string}> */
+    public function during(string $directory, string $tip, int $start, int $end): array
+    {
+        $output = Process::path($directory)->run(['git', 'log', '--no-notes', '--no-decorate', '--no-color', '--no-show-signature',
+            '--since-as-filter=@'.$start, '--until=@'.$end, '--format=%H%x00%h%x00%an%x00%ct%x00%s', '-z', $tip, '--'])->throw()->output();
+        $fields = explode("\0", $output);
+        array_pop($fields);
+        $entries = [];
+        foreach (array_chunk($fields, 5) as [$oid, $short, $author, $timestamp, $subject]) {
+            $entries[] = ['oid' => $oid, 'short' => $short, 'author' => $author, 'timestamp' => (int) $timestamp, 'subject' => $subject];
+        }
+
+        return $entries;
+    }
+
     /** @return array{short:string,author:string,date:string,subject:string} */
     public function summary(string $directory, string $commit): array
     {
