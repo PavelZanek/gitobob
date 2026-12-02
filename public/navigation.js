@@ -1,3 +1,4 @@
+import { initializeAssistant } from './assistant.js';
 import { t } from './locale.js';
 import { initializeWorkspaceFetch } from './workspace-fetch.js';
 import { initializeProjectPicker } from './project-picker.js';
@@ -144,6 +145,7 @@ function scheduleNeighbor() {
 }
 
 function initializePageReview() {
+    initializeAssistant();
     initializeReview(scheduleNeighbor);
     initializeProjectPicker();
     initializeWorkspaceFetch();
@@ -269,7 +271,7 @@ window.addEventListener('keydown', event => {
         scanWorkspace();
     }
     if (event.defaultPrevented || event.repeat || event.isComposing || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey ||
-        event.target.isContentEditable || event.target.closest('input, textarea, select')) return;
+        event.target.isContentEditable || event.target.closest('input, textarea, select, dialog')) return;
     const shortcuts = {
         j: '[data-step="j"][href]', k: '[data-step="k"][href]',
         n: '[data-hunk-navigation]:not([hidden]) [data-hunk-step="1"]:enabled',

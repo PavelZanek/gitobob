@@ -42,6 +42,7 @@
             <button>{{ __('Save settings') }}</button>
         </form>
     </section>
+    @include('assistant-settings')
     <section class="panel settings-panel settings-form" id="updates" aria-labelledby="updates-title">
         <h2 id="updates-title">{{ __('Updates') }}</h2>
         <span>{{ __('Installed version') }} · {{ config('nativephp.version') }}</span>

@@ -16,7 +16,7 @@
     @php($query = ['repo' => $relative === '' ? null : $relative, 'changed' => $onlyChanged ?: null])
     @php($selection = $query + ['file' => $fileId, 'diff' => $showDiff ? null : 'hidden'])
     <main class="repository-review" @unless($allChanges)
-        data-project="{{ $relative }}" data-workspace="{{ $workspaceKey }}" data-refresh-url="{{ route($reviewRoute, $selection + ['slot' => $slot ?: null]) }}"
+        data-assistant-repo="{{ $relative }}" data-project="{{ $relative }}" data-workspace="{{ $workspaceKey }}" data-refresh-url="{{ route($reviewRoute, $selection + ['slot' => $slot ?: null]) }}"
         data-revision="{{ $revision }}" data-file="{{ $fileId }}" @endunless>
         <section class="heading">
             <div>
@@ -113,7 +113,7 @@
                             <div class="toolbar">
                                 <div>@if ($allChanges)<span class="diff-repository">{{ $relative === '.' ? $rootName : $relative }}</span>@endif<h2 class="filename">{{ $selected->path }}</h2></div>
                                 <a class="button-link" href="{{ route('repository.history', $query + ['path' => $selected->originalPath ?? $selected->path]) }}">{{ __('File history') }}</a>
-                                <label class="wrap-control"><input type="checkbox" role="switch" id="wrap-lines">{{ __('Wrap lines') }}</label>
+                                <button type="button" data-ask-file>{{ __('Ask about diff') }}</button><label class="wrap-control"><input type="checkbox" role="switch" id="wrap-lines">{{ __('Wrap lines') }}</label>
                             </div>
                             <div class="pull-controls" data-local-navigation hidden>
                                 <nav aria-label="{{ __('Navigate changed files') }}">

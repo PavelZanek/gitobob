@@ -114,7 +114,7 @@
                             @if ($selected)
                                 <div class="toolbar"><div><h2 class="filename">{{ $selected['filename'] }}</h2>
                                     <span class="patch-count"><b>+{{ $selected['additions'] }}</b> −{{ $selected['deletions'] }}</span>
-                                </div><label class="wrap-control"><input type="checkbox" role="switch" id="wrap-lines">{{ __('Wrap lines') }}</label></div>
+                                </div><button type="button" data-ask-file>{{ __('Ask about diff') }}</button><label class="wrap-control"><input type="checkbox" role="switch" id="wrap-lines">{{ __('Wrap lines') }}</label></div>
                                 <div class="pull-controls">
                                     <nav aria-label="{{ __('Navigate changed files') }}">
                                         @if ($position > 0 || $page > 1)

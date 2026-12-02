@@ -1,6 +1,20 @@
 <?php
 
 return [
+    'Selected file diff' => 'Diff vybraného souboru',
+    'Summarize these changes' => 'Shrň tyto změny',
+    'Explain this diff' => 'Vysvětli tento diff',
+    'AI assistant' => 'AI asistent',
+    'Repository changes' => 'Změny v repozitáři',
+    'Workspace changes' => 'Změny v pracovním prostoru',
+    'Your question and the context below will be sent to :provider.' => 'Tvůj dotaz a níže uvedený kontext obdrží :provider.',
+    'Add an API key for :provider in Settings to ask a question.' => 'Abys mohl odeslat dotaz, přidej v nastavení API klíč pro :provider.',
+    'Preparing a local preview…' => 'Připravuji místní náhled…',
+    'Diff excerpts from :included of :total changed files.' => 'Ukázky diffů zahrnují :included z celkem :total změněných souborů.',
+    'Could not prepare the changes. Reopen the workspace or ask without context.' => 'Změny se nepodařilo načíst. Otevři znovu pracovní prostor nebo se zeptej bez kontextu.',
+    'Waiting for the provider…' => 'Čekám na odpověď poskytovatele…',
+    'The request was interrupted. Try again.' => 'Požadavek byl přerušen. Zkus to znovu.',
+
     ' match' => ' výsledek',
     ' matches' => ' výsledků',
     ' · Local branch' => ' · Lokální větev',

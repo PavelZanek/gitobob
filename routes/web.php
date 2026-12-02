@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AssistantController;
 use App\Http\Controllers\CloudController;
 use App\Http\Controllers\CompareController;
 use App\Http\Controllers\ConflictController;
@@ -16,6 +17,11 @@ Route::view('/settings', 'settings')->name('settings');
 Route::post('/settings', [SettingsController::class, 'update'])->name('settings.update');
 Route::post('/settings/updates', [SettingsController::class, 'checkForUpdates'])->name('settings.updates');
 Route::post('/settings/updates/open', [SettingsController::class, 'openRelease'])->name('settings.release');
+Route::post('/settings/assistant', [AssistantController::class, 'defaults'])->name('assistant.defaults');
+Route::post('/settings/assistant/key', [AssistantController::class, 'key'])->name('assistant.key');
+Route::get('/assistant', [AssistantController::class, 'panel'])->name('assistant.panel');
+Route::post('/assistant/ask', [AssistantController::class, 'ask'])->name('assistant.ask');
+Route::get('/assistant/overview', [AssistantController::class, 'overview'])->name('assistant.overview');
 Route::get('/workspace/history', [HistoryController::class, 'workspace'])->name('workspace.history');
 Route::get('/workspace/catalog', [WorkspaceController::class, 'catalog'])->name('workspace.catalog');
 Route::get('/workspace/fetch', [WorkspaceController::class, 'fetchList'])->name('workspace.fetch');

@@ -316,3 +316,24 @@ header .app-modes + .settings-link { margin-left: 0; }
 .wrap-control input[role=switch] { appearance: none; margin: 0; width: 28px; height: 16px; flex: none; border-radius: 12px; background: radial-gradient(circle at 8px center, white 5px, transparent 6px), var(--muted); cursor: pointer; }
 .wrap-control input[role=switch]:checked { background: radial-gradient(circle at 20px center, white 5px, transparent 6px), #247458; }
 @media (forced-colors: active) { .wrap-control input[role=switch] { appearance: auto; } }
+
+.ai-dialog { width: min(520px, 94vw); max-height: 88vh; padding: 0; border: 1px solid var(--line); border-radius: 12px; color: var(--ink); background: var(--panel); box-shadow: 0 16px 60px #0003; }
+.ai-dialog::backdrop { background: #10191e66; }
+.ai-body, .ai-defaults, .ai-provider form { display: grid; gap: 12px; }
+.ai-body { padding: 16px; }
+.ai-body label, .ai-options label, .ai-provider label { display: grid; gap: 5px; font-weight: 550; }
+.ai-options { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 12px; }
+.ai-body select, .ai-body textarea, .ai-options select, .ai-provider input { width: 100%; padding: 7px 9px; border: 1px solid var(--line); border-radius: 6px; color: var(--ink); background: var(--surface); font: inherit; }
+.ai-body textarea { display: block; resize: vertical; }
+.ai-body details textarea { margin-top: 6px; font: 12px/1.5 var(--mono); white-space: pre; }
+.ai-body p, .ai-provider summary span, .ai-panel > p { font-size: 13px; color: var(--muted); }
+.ai-body p:empty { display: none; }
+.ai-send:not(:disabled) { background: var(--accent); color: var(--panel); }
+.ai-body [data-ai-result] { border-top: 1px solid var(--line); padding-top: 12px; }
+.ai-body [data-ai-result] div { white-space: pre-wrap; overflow-wrap: anywhere; margin-top: 6px; }
+.ai-panel { gap: 10px; }
+.ai-provider { border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; }
+.ai-provider summary span { float: right; }
+.ai-provider form, .ai-defaults { padding-top: 12px; }
+.ai-defaults > button { justify-self: start; }
+.ai-suggest { justify-self: start; color: var(--accent); background: var(--tag); }

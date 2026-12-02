@@ -1,7 +1,7 @@
 @if (app()->isLocale('cs'))
     <script type="application/json" id="interface-messages">{!! Illuminate\Support\Js::encode(__('interface')) !!}</script>
 @endif
-<div id="navigation-status" role="status" class="navigation-status"></div>
+<div data-assistant-url="{{ route('assistant.panel') }}" id="navigation-status" role="status" class="navigation-status"></div>
 <div class="loading-panel" aria-hidden="true" hidden>
     <div class="loading-columns">
         <div class="loading-files"><i></i><i></i><i></i></div>
