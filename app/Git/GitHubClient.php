@@ -98,7 +98,11 @@ final class GitHubClient
         return $this->scopeKey($this->configuredAccount() ?? $this->authenticatedAccount(), $repository.'/pull/'.$number);
     }
 
-    /** @return array<string, mixed> */
+    /**
+     * @return array<string, mixed>
+     *
+     * @throws RuntimeException when GitHub cannot return the overview
+     */
     public function overview(?string $repository): array
     {
         if ($repository === null) {
